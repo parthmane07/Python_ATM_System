@@ -51,7 +51,12 @@ def deposit_money():
         else:
             account["balance"] += deposit_ammount
             print("Now your balance is:", account["balance"])
-            account["transaction_history"].append(f"Deposited {deposit_ammount}")
+            # account["transaction_history"].append(f"Deposited {deposit_ammount}")
+            account["transaction_history"].append({
+                "type": "Deposit",
+                "amount": deposit_ammount,
+                "after_balance": account["balance"]
+            })
             save_account()
 
     except ValueError:
@@ -70,7 +75,11 @@ def withdraw_money():
         else:
             account["balance"] -= withdraw_ammount
             print("Now your balance is:", account["balance"])
-            account["transaction_history"].append(f"Withdrawed {withdraw_ammount}")
+            account["transaction_history"].append({
+                "type": "Withdraw",
+                "amount": withdraw_ammount,
+                "after_balance": account["balance"]
+            })
             save_account()
 
     except ValueError:
@@ -101,7 +110,9 @@ def change_pin():
             
             elif new_pin == new_pin_conform:
                 account["PIN"] = new_pin
-                account["transaction_history"].append(f"PIN changed")
+                account["transaction_history"].append({
+                    "type": "PIN Changed"
+                })
                 save_account()
                 print("New PIN updated...")
 
