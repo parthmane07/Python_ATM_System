@@ -7,6 +7,18 @@ account = {
     "transaction_history": []
 }
 
+try:
+    with open("account_info.json", "r") as f:
+        data = json.load(f)
+
+        account.update(data)
+except FileNotFoundError:
+    print("File not found...")
+
+def save_account():
+    with open("account_info.json", "w") as f:
+        json.dump(account, f)
+
 def pin_verification():
     remaining_attempt = 3
     while remaining_attempt != 0:
@@ -40,6 +52,7 @@ def deposit_money():
             account["balance"] += deposit_ammount
             print("Now your balance is:", account["balance"])
             account["transaction_history"].append(f"Deposited {deposit_ammount}")
+            save_account()
 
     except ValueError:
         print("Enter a number...")
@@ -58,6 +71,7 @@ def withdraw_money():
             account["balance"] -= withdraw_ammount
             print("Now your balance is:", account["balance"])
             account["transaction_history"].append(f"Withdrawed {withdraw_ammount}")
+            save_account()
 
     except ValueError:
         print("Enter a number...")
@@ -88,6 +102,7 @@ def change_pin():
             elif new_pin == new_pin_conform:
                 account["PIN"] = new_pin
                 account["transaction_history"].append(f"PIN changed")
+                save_account()
                 print("New PIN updated...")
 
             else:
@@ -136,9 +151,6 @@ def menu_display():
                 print("Enter a number...")
         
         print("Thank you")
-
-    with open("account_info.json", "w") as f:
-        json.dump(account, f)
 
 
 menu_display()
