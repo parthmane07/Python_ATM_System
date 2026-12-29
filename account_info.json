@@ -1,1 +1,3 @@
-{"name": "Parth", "PIN": 9370, "balance": 15000, "transaction_history": ["Deposited 2000", "Deposited 5000", "Withdrawed 2000"]}
+{"name": "Parth", "PIN": 9370, "balance": 15000, "transaction_history": 
+
+[{"type": "Deposit", "amount": 2000, "after_balance": 12000}, {"type": "Deposit", "amount": 5000, "after_balance": 17000}, {"type": "Withdraw", "amount": 2000, "after_balance": 15000}]}
